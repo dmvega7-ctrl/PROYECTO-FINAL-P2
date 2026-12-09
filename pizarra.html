@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>Pizarra táctica | DoKa_BaloncestoESPE</title>
+  <link rel="stylesheet" href="pizarra.css">
+</head>
+<body>
+  <div class="ide-shell">
+    <header class="ide-topbar">
+      <a class="app-brand" href="index.html" aria-label="DoKa_BaloncestoESPE, inicio">
+        <span class="brand-mark">DK</span>
+        <span class="brand-copy"><strong>DoKa_BaloncestoESPE</strong><small>ESPACIO DE ENTRENAMIENTO</small></span>
+      </a>
+      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="editor-tab" aria-current="page"><span class="tab-glyph">◈</span><span>PIZARRA TÁCTICA DE BALONCESTO</span><span class="tab-live"></span></div>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a><a href="pizarra.html" aria-current="page">Pizarra</a><a href="planilla.html">Planilla</a><a href="mvp.html">Mejor jugador (MVP)</a>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section class="workspace-top">
+        <div class="tactic-title">
+          <label for="tactic-title">TÁCTICA <span>·</span> NOMBRE DE JUGADA</label>
+          <div class="title-input-wrap"><span aria-hidden="true">✎</span><input id="tactic-title" value="Contraataque - Movimiento 3" maxlength="60" aria-label="Nombre de la táctica"></div>
+        </div>
+        <div class="frame-controls" aria-label="Controles de animación">
+          <div class="playback-buttons">
+            <button type="button" class="icon-button" id="prev-frame" aria-label="Fotograma anterior" title="Fotograma anterior">⏮</button>
+            <button type="button" class="play-button" id="play-animation" aria-label="Reproducir animación" title="Reproducir">▶</button>
+            <button type="button" class="icon-button" id="next-frame" aria-label="Fotograma siguiente" title="Fotograma siguiente">⏭</button>
+          </div>
+          <div class="timeline" id="frame-list" role="group" aria-label="Fotogramas"></div>
+          <button type="button" class="add-frame-button" id="add-frame" title="Guardar la posición actual como nuevo paso de la jugada"><span>＋</span> Añadir fotograma</button>
+          <label class="speed-control"><span>VELOCIDAD</span><input id="playback-speed" type="range" min="0.5" max="2" step="0.25" value="1"><b id="speed-value">1×</b></label>
+        </div>
+        <div class="export-actions" aria-label="Acciones de la pizarra">
+          <button type="button" class="top-action" id="save-board-top" title="Guardar la jugada en este dispositivo"><span>▣</span>Guardar</button>
+          <button type="button" class="top-action" id="export-svg" title="Descargar la cancha como imagen SVG"><span>⇧</span>SVG</button>
+          <button type="button" class="top-action" id="export-png" title="Descargar una imagen PNG"><span>▧</span>PNG</button>
+          <button type="button" class="top-action" id="export-video" title="Exportar los fotogramas como vídeo WebM"><span>⏵</span>Vídeo</button>
+          <button type="button" class="top-action" id="sync-board" title="Descargar o respaldar la táctica en JSON"><span>⌘</span>Respaldar JSON</button>
+          <button type="button" class="top-action danger-action" id="reset-board" title="Reiniciar la pizarra"><span>↻</span>Restablecer</button>
+        </div>
+      </section>
+
+      <section class="workbench">
+        <aside class="tool-rail" aria-label="Herramientas de dibujo">
+          <div class="rail-heading"><span>HERRAMIENTAS</span><span class="rail-dot"></span></div>
+          <div class="tool-grid" role="toolbar" aria-label="Selecciona una herramienta">
+            <button type="button" class="tool-button is-active" data-tool="select" aria-pressed="true" title="Seleccionar y mover" aria-label="Seleccionar y mover"><span>↖</span></button>
+            <button type="button" class="tool-button" data-tool="movement" aria-pressed="false" title="Recorrido de movimiento" aria-label="Recorrido de movimiento"><span>↗</span></button>
+            <button type="button" class="tool-button" data-tool="pass" aria-pressed="false" title="Pase" aria-label="Pase"><span>⇢</span></button>
+            <button type="button" class="tool-button" data-tool="defense" aria-pressed="false" title="Rotación defensiva" aria-label="Rotación defensiva"><span>↶</span></button>
+            <button type="button" class="tool-button" data-tool="line" aria-pressed="false" title="Línea recta" aria-label="Línea recta"><span>／</span></button>
+            <button type="button" class="tool-button" data-tool="freehand" aria-pressed="false" title="Lápiz táctico" aria-label="Lápiz táctico"><span>✎</span></button>
+            <button type="button" class="tool-button" data-tool="screen" aria-pressed="false" title="Bloqueo / pantalla" aria-label="Bloqueo o pantalla"><span class="screen-glyph">T</span></button>
+            <button type="button" class="tool-button" data-tool="tag" aria-pressed="false" title="Etiqueta de acción 1–4" aria-label="Etiqueta táctica numerada"><span class="action-glyph">1</span></button>
+            <button type="button" class="tool-button" data-tool="box" aria-pressed="false" title="Zona o cuadro" aria-label="Zona o cuadro"><span>▱</span></button>
+            <button type="button" class="tool-button" data-tool="eraser" aria-pressed="false" title="Borrador" aria-label="Borrador"><span>⌫</span></button>
+            <button type="button" class="tool-button" id="clear-drawings" title="Borrar todos los trazos" aria-label="Borrar todos los trazos"><span>⌧</span></button>
+          </div>
+          <div class="rail-divider"></div>
+          <div class="palette-heading">COLOR <span id="active-color-label">VERDE</span></div>
+          <div class="color-palette" role="toolbar" aria-label="Color de trazo">
+            <button type="button" class="swatch is-selected" data-color="#22c55e" data-color-name="Verde" aria-label="Verde" title="Usar tinta verde" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-color="#2563eb" data-color-name="Azul" aria-label="Azul" title="Usar tinta azul" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#ef4444" data-color-name="Rojo" aria-label="Rojo" title="Usar tinta roja" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#111827" data-color-name="Negro" aria-label="Negro" title="Usar tinta negra" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#06b6d4" data-color-name="Cian" aria-label="Cian" title="Usar tinta cian" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#f97316" data-color-name="Naranja" aria-label="Naranja" title="Usar tinta naranja" aria-pressed="false"></button>
+          </div>
+          <div class="rail-divider"></div>
+          <div class="palette-heading">JUGADORES Y BALÓN</div>
+          <button type="button" class="dock-token dock-blue" id="add-home" title="Añadir un jugador al Equipo A"><span>A</span><b>+</b><small>Local</small></button>
+          <button type="button" class="dock-token dock-red" id="add-away" title="Añadir un jugador al Equipo B"><span>B</span><b>+</b><small>Rival</small></button>
+          <button type="button" class="dock-token dock-ball" id="add-ball" aria-label="Añadir o centrar balón" title="Añadir o centrar balón"><span>●</span><small>Balón</small></button>
+          <div class="rail-spacer"></div>
+          <button type="button" class="rail-save" id="undo-drawing" title="Deshacer último trazo" aria-label="Deshacer último trazo">↶</button>
+          <button type="button" class="rail-save" id="save-board-side" title="Guardar jugada" aria-label="Guardar jugada">▣</button>
+        </aside>
+
+        <section class="court-panel" aria-label="Espacio de diseño táctico">
+          <div class="court-panel-header">
+            <div class="breadcrumb"><span>ESPACIO DE TRABAJO</span><i>/</i><b id="court-tactic-name">Contraataque - Movimiento 3</b></div>
+            <div class="court-meta"><span class="live-pill"><i></i> PIZARRA ACTIVA</span><span id="frame-counter">FOTOGRAMA 01 / 01</span></div>
+          </div>
+          <div class="court-stage" id="court-stage" data-orientation="landscape">
+            <svg id="court" viewBox="0 0 760 460" role="img" aria-label="Cancha de baloncesto interactiva">
+              <defs>
+                <linearGradient id="wood-gradient" x1="0" y1="0" x2="0.95" y2="1"><stop offset="0" stop-color="#b8753d"></stop><stop offset=".48" stop-color="#d89a5c"></stop><stop offset="1" stop-color="#a95f35"></stop></linearGradient>
+                <pattern id="wood-grain" width="160" height="48" patternUnits="userSpaceOnUse"><rect width="160" height="48" fill="url(#wood-gradient)"></rect><path d="M0 1H160M0 46H160M36 0V48M112 0V48" fill="none" stroke="#f4c38b" stroke-opacity=".15" stroke-width="1"></path><path d="M1 22C28 19 43 26 70 22S120 19 159 24" fill="none" stroke="#78462f" stroke-opacity=".1"></path></pattern>
+                <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#22c55e"></path></marker>
+                <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#38bdf8"></path></marker>
+                <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#ef4444"></path></marker>
+                <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#f97316"></path></marker>
+                <marker id="arrow-active" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path id="arrow-active-head" d="M0 0L10 5 0 10Z" fill="#22c55e"></path></marker>
+                <filter id="token-shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#111827" flood-opacity=".35"></feDropShadow></filter>
+              </defs>
+              <g id="court-content">
+                <rect class="court-floor" x="8" y="8" width="744" height="444" rx="8"></rect>
+                <rect class="court-paint" x="28" y="126" width="142" height="208"></rect>
+                <rect class="court-paint" x="590" y="126" width="142" height="208"></rect>
+                <g class="court-lines">
+                  <rect x="28" y="24" width="704" height="412"></rect>
+                  <line x1="380" y1="24" x2="380" y2="436"></line>
+                  <circle cx="380" cy="230" r="62"></circle>
+                  <rect x="28" y="126" width="142" height="208"></rect>
+                  <rect x="590" y="126" width="142" height="208"></rect>
+                  <path d="M170 166 A70 70 0 0 1 170 294"></path>
+                  <path d="M590 166 A70 70 0 0 0 590 294"></path>
+                  <path d="M28 105 A144 144 0 0 1 28 355"></path>
+                  <path d="M732 105 A144 144 0 0 0 732 355"></path>
+                  <circle cx="74" cy="230" r="8"></circle>
+                  <circle cx="686" cy="230" r="8"></circle>
+                  <line x1="54" y1="199" x2="54" y2="261" class="backboard"></line>
+                  <line x1="706" y1="199" x2="706" y2="261" class="backboard"></line>
+                </g>
+                <g id="drawings" aria-label="Trazos de la jugada"></g>
+                <g id="players" aria-label="Jugadores"></g>
+                <g id="ball-layer" aria-label="Balón">
+                  <g class="ball-token" id="ball-token" transform="translate(380 230)" tabindex="0" role="button" aria-label="Balón">
+                    <circle class="ball-surface" r="13"></circle>
+                    <path class="ball-seam" d="M-12 0H12M0-12C-5-7-5 7 0 12M0-12C5-7 5 7 0 12"></path>
+                  </g>
+                </g>
+                <g id="tactical-labels" aria-label="Etiquetas tácticas"></g>
+              </g>
+            </svg>
+            <div class="court-overlay court-overlay-top"><span><i class="overlay-dot blue"></i>EQUIPO A</span><span><i class="overlay-dot red"></i>EQUIPO B</span><span class="court-view-label" id="court-view-label">CANCHA COMPLETA</span></div>
+            <div class="court-overlay court-overlay-bottom"><span>DoKa_BaloncestoESPE <b>·</b> PIZARRA TÁCTICA</span><span class="zoom-label">100%</span></div>
+          </div>
+          <div class="court-footer">
+            <div class="court-legend"><span><i class="legend-mark movement"></i>Movimiento</span><span><i class="legend-mark pass"></i>Pase</span><span><i class="legend-mark defense"></i>Rotación defensiva</span><span><i class="legend-mark screen"></i>Bloqueo</span></div>
+            <p id="board-status" role="status">Cambios locales</p>
+          </div>
+        </section>
+
+        <aside class="inspector" id="inspector">
+          <div class="inspector-heading"><div><span class="eyebrow">PANEL DE CONTROL</span><h2>Tácticas y equipos</h2></div><button type="button" class="collapse-button" id="toggle-inspector" aria-expanded="true" aria-label="Contraer panel">‹</button></div>
+          <section class="inspector-section">
+            <div class="section-title"><h3>Equipos</h3><span>01 — 02</span></div>
+            <label class="team-input-row"><span class="team-color-chip team-a-chip"><input id="team-a-color" type="color" value="#2563eb" aria-label="Color del Equipo A"></span><input id="team-a-name" value="Equipo A" maxlength="24" aria-label="Nombre del Equipo A"><code>#2563EB</code></label>
+            <label class="team-input-row"><span class="team-color-chip team-b-chip"><input id="team-b-color" type="color" value="#dc2626" aria-label="Color del Equipo B"></span><input id="team-b-name" value="Equipo B" maxlength="24" aria-label="Nombre del Equipo B"><code>#DC2626</code></label>
+          </section>
+          <section class="inspector-section">
+            <div class="section-title"><h3>Jugadores</h3><output id="player-size-value">34 px</output></div>
+            <label class="range-label" for="player-size"><span>Tamaño del token</span><input id="player-size" type="range" min="24" max="48" step="2" value="34"></label>
+            <div class="roster-list" id="roster-list" aria-label="Lista de jugadores"></div>
+          </section>
+          <section class="inspector-section">
+            <div class="section-title"><h3>Vista de cancha</h3><span>VISTA</span></div>
+            <div class="view-options" role="group" aria-label="Vista de cancha">
+              <button type="button" class="view-button is-selected" data-view="full" aria-pressed="true"><span class="mini-court full-view"></span><small>Cancha completa</small></button>
+              <button type="button" class="view-button" data-view="half" aria-pressed="false"><span class="mini-court half-view"></span><small>Media cancha</small></button>
+              <button type="button" class="view-button" data-view="key" aria-pressed="false"><span class="mini-court key-view"></span><small>Zona / aro</small></button>
+            </div>
+          </section>
+          <section class="inspector-section orientation-section">
+            <div class="section-title"><h3>Orientación</h3></div>
+            <div class="segmented-control" role="group" aria-label="Orientación de cancha">
+              <button type="button" data-orientation="landscape" class="is-selected" aria-pressed="true">▰ Horizontal</button>
+              <button type="button" data-orientation="portrait" aria-pressed="false">▯ Vertical</button>
+            </div>
+          </section>
+          <div class="inspector-actions">
+            <button type="button" class="side-primary" id="save-board-side-action">Guardar jugada <span>⌘ S</span></button>
+            <div><button type="button" id="export-tactic">Exportar táctica</button><button type="button" id="load-tactic">Cargar táctica</button></div>
+          </div>
+        </aside>
+      </section>
+      <footer class="workspace-footer"><span><i class="footer-led"></i>Lista</span><span>GUARDADO LOCAL</span><span>UTF-8</span><span id="status-frame">FOTOGRAMA 01</span></footer>
+    </main>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+  </div>
+  <script src="pizarra.js"></script>
+</body>
+</html>

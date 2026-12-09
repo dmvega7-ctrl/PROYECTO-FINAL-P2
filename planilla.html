@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12432e">
+  <title>Planilla de juego | DoKa_BaloncestoESPE</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="planilla.css">
+</head>
+<body>
+  <header class="toolbar no-print">
+    <a class="home-link" href="index.html" aria-label="Volver a la portada">← Inicio</a>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <div><strong>Planilla de juego</strong><small>Baloncesto · Oficial digital</small></div>
+    </div>
+    <nav class="sheet-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a><a href="pizarra.html">Pizarra táctica</a><a href="planilla.html" aria-current="page">Planilla oficial</a><a href="mvp.html">Mejor jugador (MVP)</a>
+    </nav>
+    <div class="toolbar-actions">
+      <button class="button button-quiet" id="new-game" type="button"><span class="action-icon" aria-hidden="true">↻</span>Nuevo partido</button>
+      <button class="button button-quiet" id="save-game" type="button"><span class="action-icon" aria-hidden="true">▣</span>Guardar</button>
+      <button class="button button-quiet" id="export-json" type="button"><span class="action-icon" aria-hidden="true">⇩</span>Exportar JSON</button>
+      <button class="button button-quiet" id="undo-action" type="button" disabled><span class="action-icon" aria-hidden="true">↶</span>Deshacer</button>
+      <button class="button button-primary" id="print-game" type="button"><span class="action-icon" aria-hidden="true">▤</span>Imprimir planilla</button>
+      <span class="toolbar-status" id="save-status" role="status">Cambios guardados</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="sheet-heading">
+      <div>
+        <p class="eyebrow">Acta oficial de competición</p>
+        <h1>Planilla de juego</h1>
+      </div>
+      <span class="live-status">Cambios guardados</span>
+    </div>
+
+    <section class="match-card panel" aria-label="Datos del encuentro">
+      <div class="team-heading">
+        <label class="team-name-field"><span>EQUIPO A</span><input name="match.teamA" value="Equipo A" aria-label="Nombre del Equipo A"></label>
+        <span class="versus">CONTRA</span>
+        <label class="team-name-field"><span>EQUIPO B</span><input name="match.teamB" value="Equipo B" aria-label="Nombre del Equipo B"></label>
+      </div>
+      <div class="match-fields">
+        <label class="field"><span>Competición</span><input name="match.competition" placeholder="Nombre de la competición"></label>
+        <label class="field"><span>Fecha</span><input name="match.date" type="date"></label>
+        <label class="field"><span>Hora</span><input name="match.time" type="time"></label>
+        <label class="field"><span>N.º de partido</span><input name="match.number" placeholder="—"></label>
+        <label class="field"><span>Lugar</span><input name="match.venue" placeholder="Sede / cancha"></label>
+        <label class="field"><span>Juez 1</span><input name="match.judge1" placeholder="Nombre completo"></label>
+        <label class="field"><span>Juez 2</span><input name="match.judge2" placeholder="Nombre completo"></label>
+      </div>
+    </section>
+
+    <div class="score-sheet">
+      <div class="left-column">
+        <section class="team-card panel" data-team="A">
+          <div class="team-card-heading"><h2>EQUIPO A</h2><input name="teamA.name" value="Equipo A" aria-label="Nombre del Equipo A en la planilla"></div>
+          <div class="team-tools">
+            <div class="timeouts">
+              <h3>Tiempo muerto</h3>
+              <div class="timeout-layout">
+                <div class="timeout-grid" data-timeouts="A"></div>
+                <div class="timeout-labels" aria-hidden="true"><span>Periodo <i>1</i></span><span>Periodo <i>3</i></span><span>Periodo extra</span></div>
+              </div>
+            </div>
+            <div class="team-fouls">
+              <h3>Faltas colectivas</h3>
+              <div class="collective-grid" data-collective="A"></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="players-table">
+              <thead><tr><th>Licencia</th><th>Apellidos y nombres</th><th>Dorsal</th><th>E</th><th colspan="5">Faltas</th></tr>
+                <tr class="subhead"><th></th><th></th><th></th><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+              </thead>
+              <tbody data-players="A"></tbody>
+            </table>
+          </div>
+          <div class="staff-fields">
+            <label><span>Entrenador</span><input name="teamA.coach"></label>
+            <label><span>Asistente técnico</span><input name="teamA.assistant"></label>
+          </div>
+        </section>
+
+        <section class="team-card panel" data-team="B">
+          <div class="team-card-heading"><h2>EQUIPO B</h2><input name="teamB.name" value="Equipo B" aria-label="Nombre del Equipo B en la planilla"></div>
+          <div class="team-tools">
+            <div class="timeouts">
+              <h3>Tiempo muerto</h3>
+              <div class="timeout-layout">
+                <div class="timeout-grid" data-timeouts="B"></div>
+                <div class="timeout-labels" aria-hidden="true"><span>Periodo <i>1</i></span><span>Periodo <i>3</i></span><span>Periodo extra</span></div>
+              </div>
+            </div>
+            <div class="team-fouls">
+              <h3>Faltas colectivas</h3>
+              <div class="collective-grid" data-collective="B"></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="players-table">
+              <thead><tr><th>Licencia</th><th>Apellidos y nombres</th><th>Dorsal</th><th>E</th><th colspan="5">Faltas</th></tr>
+                <tr class="subhead"><th></th><th></th><th></th><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+              </thead>
+              <tbody data-players="B"></tbody>
+            </table>
+          </div>
+          <div class="staff-fields">
+            <label><span>Entrenador</span><input name="teamB.coach"></label>
+            <label><span>Asistente técnico</span><input name="teamB.assistant"></label>
+          </div>
+        </section>
+      </div>
+
+      <section class="progressive-card panel" aria-label="Marcador progresivo">
+        <div class="section-heading">
+          <div><p class="eyebrow">Registro de anotación</p><h2>Marcador progresivo</h2></div>
+          <div class="score-chips"><span><b class="team-a-short">A</b><strong id="progress-a">0</strong></span><span><b class="team-b-short">B</b><strong id="progress-b">0</strong></span></div>
+        </div>
+        <div class="progress-controls no-print">
+          <div class="control-group" role="group" aria-label="Selecciona el periodo">
+            <span class="control-label">Periodo</span>
+            <button class="quarter-button quarter-red" type="button" data-quarter="1" aria-pressed="true"><span aria-hidden="true"></span>1.er cuarto</button>
+            <button class="quarter-button quarter-blue" type="button" data-quarter="2" aria-pressed="false"><span aria-hidden="true"></span>2.º cuarto</button>
+            <button class="quarter-button quarter-red" type="button" data-quarter="3" aria-pressed="false"><span aria-hidden="true"></span>3.er cuarto</button>
+            <button class="quarter-button quarter-blue" type="button" data-quarter="4" aria-pressed="false"><span aria-hidden="true"></span>4.º cuarto</button>
+            <button class="quarter-button quarter-red" type="button" data-quarter="5" aria-pressed="false"><span aria-hidden="true"></span>Tiempo extra</button>
+          </div>
+          <div class="period-actions">
+            <button class="close-quarter-button" type="button" data-close-quarter>Cerrar 1.er cuarto</button>
+            <button class="edit-quarter-button" type="button" data-edit-quarter aria-pressed="false"><span aria-hidden="true">✎</span> Editar</button>
+          </div>
+          <input type="hidden" name="progress.period" value="1">
+          <input type="hidden" name="progress.closed.1" value="false">
+          <input type="hidden" name="progress.closed.2" value="false">
+          <input type="hidden" name="progress.closed.3" value="false">
+          <input type="hidden" name="progress.closed.4" value="false">
+          <input type="hidden" name="progress.closed.5" value="false">
+          <input type="hidden" name="progress.closedScore.1.A">
+          <input type="hidden" name="progress.closedScore.1.B">
+          <input type="hidden" name="progress.closedScore.2.A">
+          <input type="hidden" name="progress.closedScore.2.B">
+          <input type="hidden" name="progress.closedScore.3.A">
+          <input type="hidden" name="progress.closedScore.3.B">
+          <input type="hidden" name="progress.closedScore.4.A">
+          <input type="hidden" name="progress.closedScore.4.B">
+          <input type="hidden" name="progress.closedScore.5.A">
+          <input type="hidden" name="progress.closedScore.5.B">
+        </div>
+        <p class="helper-text no-print">El color sigue la secuencia rojo, azul, rojo, azul; el tiempo extra inicia en rojo. Puedes anotar y corregir el periodo abierto sin pulsar Editar. Al cerrar un periodo, se dibuja la línea horizontal de cierre y sus anotaciones quedan bloqueadas; el marcador progresivo continúa en el siguiente periodo. Pulsa Editar para modificar un periodo cerrado. Las líneas de cierre y las sumas se recalculan al modificar puntos; Guardar edición vuelve a bloquear el periodo.</p>
+        <div class="progressive-grid" data-progressive></div>
+        <p class="progressive-note">El registro progresivo del 1 al 135 es continuo, incluso en tiempo extra. Los subtotales y el marcador final se calculan automáticamente.</p>
+      </section>
+    </div>
+
+    <section class="bottom-panels">
+      <section class="officials-card panel">
+        <h2>Oficiales de mesa y árbitros</h2>
+        <div class="official-lines">
+          <label><span>Apuntador</span><input name="officials.scorer"></label>
+          <label><span>Asistente A.</span><input name="officials.assistant"></label>
+          <label><span>Cronometrista</span><input name="officials.timekeeper"></label>
+          <label><span>24″ Operador</span><input name="officials.shotClock"></label>
+        </div>
+        <div class="referee-lines">
+          <label><span>Árbitro</span><input name="officials.referee"></label>
+          <label><span>Juez 1</span><input name="officials.judge1"></label>
+          <label><span>Juez 2</span><input name="officials.judge2"></label>
+        </div>
+        <label class="protest-field"><span>Firma del capitán en caso de protesta</span><input name="officials.protest"></label>
+      </section>
+
+      <section class="summary-card panel">
+        <h2>Marcador por periodos</h2>
+        <table class="period-table">
+          <thead><tr><th>Periodo</th><th class="team-a-short">A</th><th class="team-b-short">B</th></tr></thead>
+          <tbody>
+            <tr><th>Periodo 1</th><td><input name="periods.p1.a" type="number" min="0" readonly aria-label="Equipo A, periodo 1"></td><td><input name="periods.p1.b" type="number" min="0" readonly aria-label="Equipo B, periodo 1"></td></tr>
+            <tr><th>Periodo 2</th><td><input name="periods.p2.a" type="number" min="0" readonly aria-label="Equipo A, periodo 2"></td><td><input name="periods.p2.b" type="number" min="0" readonly aria-label="Equipo B, periodo 2"></td></tr>
+            <tr><th>Periodo 3</th><td><input name="periods.p3.a" type="number" min="0" readonly aria-label="Equipo A, periodo 3"></td><td><input name="periods.p3.b" type="number" min="0" readonly aria-label="Equipo B, periodo 3"></td></tr>
+            <tr><th>Periodo 4</th><td><input name="periods.p4.a" type="number" min="0" readonly aria-label="Equipo A, periodo 4"></td><td><input name="periods.p4.b" type="number" min="0" readonly aria-label="Equipo B, periodo 4"></td></tr>
+            <tr><th>Periodo extra</th><td><input name="periods.extra.a" type="number" min="0" readonly aria-label="Equipo A, periodo extra"></td><td><input name="periods.extra.b" type="number" min="0" readonly aria-label="Equipo B, periodo extra"></td></tr>
+          </tbody>
+        </table>
+        <div class="final-score">
+          <h3>Marcador final <span class="auto-tag">Automático</span></h3>
+          <div class="final-score-fields">
+            <label><span class="team-a-short">Equipo A</span><input name="final.a" type="number" min="0" readonly aria-label="Marcador final del Equipo A"></label>
+            <label><span class="team-b-short">Equipo B</span><input name="final.b" type="number" min="0" readonly aria-label="Marcador final del Equipo B"></label>
+          </div>
+          <label class="winner-field"><span>Nombre del equipo ganador</span><input name="final.winner" readonly></label>
+        </div>
+      </section>
+    </section>
+    <footer class="sheet-footer">Planilla oficial digital de juego · Baloncesto</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

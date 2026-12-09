@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d2d">
+  <title>Mejor jugador (MVP) | DoKa_BaloncestoESPE</title>
+  <link rel="stylesheet" href="mvp.css">
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="index.html" aria-label="DoKa_BaloncestoESPE, inicio">
+      <span class="brand-mark" aria-hidden="true">DK</span>
+      <span><strong>DoKa_BaloncestoESPE</strong><small>Mejor jugador (MVP)</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="pizarra.html">Pizarra táctica</a>
+      <a href="planilla.html">Planilla oficial</a>
+      <a href="mvp.html" aria-current="page">Mejor jugador (MVP)</a>
+    </nav>
+  </header>
+  <main class="mvp-page">
+    <section class="page-intro">
+      <div>
+        <p class="eyebrow">Página 04 · Estadísticas del partido</p>
+        <h1>Ranking de anotadores</h1>
+        <p class="intro-copy">El valor de cada canasta se calcula según el número progresivo marcado y el anterior.</p>
+      </div>
+      <button class="refresh-button" id="refresh-ranking" type="button">Actualizar resultados</button>
+    </section>
+
+    <section class="match-summary" aria-label="Resumen del partido">
+      <div class="team-score">
+        <span class="team-label" id="team-a-name">Equipo A</span>
+        <strong id="team-a-score">0</strong>
+      </div>
+      <span class="versus">CONTRA</span>
+      <div class="team-score">
+        <span class="team-label" id="team-b-name">Equipo B</span>
+        <strong id="team-b-score">0</strong>
+      </div>
+      <span class="match-date" id="match-date"></span>
+    </section>
+
+    <p class="ranking-status" id="ranking-status" role="status" aria-live="polite"></p>
+    <section class="team-rankings" aria-label="Rankings por equipo">
+      <article class="team-ranking-card" aria-labelledby="team-a-card-name">
+        <header class="team-card-heading">
+          <div><p class="eyebrow">Equipo A</p><h2 id="team-a-card-name">Equipo A</h2></div>
+        </header>
+        <section class="team-leader" aria-label="Jugador con mayor puntuación del Equipo A">
+          <p>Mayor puntuación</p>
+          <div class="leader-players" id="team-a-leaders"></div>
+        </section>
+        <div class="team-table-heading"><h3>Ranking por canastas</h3><span>Canastas · Puntos</span></div>
+        <div class="table-wrap">
+          <table class="ranking-table">
+            <thead><tr><th>Lugar</th><th>Jugador</th><th>Dorsal</th><th>Canastas</th><th>Puntos</th></tr></thead>
+            <tbody id="ranking-a-rows"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="team-ranking-card team-b-card" aria-labelledby="team-b-card-name">
+        <header class="team-card-heading">
+          <div><p class="eyebrow">Equipo B</p><h2 id="team-b-card-name">Equipo B</h2></div>
+        </header>
+        <section class="team-leader" aria-label="Jugador con mayor puntuación del Equipo B">
+          <p>Mayor puntuación</p>
+          <div class="leader-players" id="team-b-leaders"></div>
+        </section>
+        <div class="team-table-heading"><h3>Ranking por canastas</h3><span>Canastas · Puntos</span></div>
+        <div class="table-wrap">
+          <table class="ranking-table">
+            <thead><tr><th>Lugar</th><th>Jugador</th><th>Dorsal</th><th>Canastas</th><th>Puntos</th></tr></thead>
+            <tbody id="ranking-b-rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+    <section class="unassigned-panel" aria-label="Anotaciones sin asignar">
+      <p class="unassigned-note" id="unassigned-note"></p>
+    </section>
+    <p class="data-note">El ranking se ordena por canastas y luego por puntos. Cada marca vale la diferencia entre el número seleccionado y la anotación anterior (máximo 3). Se incluyen los jugadores de ambos equipos aunque tengan 0 canastas. Los cambios de la planilla se actualizan automáticamente.</p>
+  </main>
+  <script src="mvp.js"></script>
+</body>
+</html>

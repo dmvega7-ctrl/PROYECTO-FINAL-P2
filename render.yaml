@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: doka-baloncesto-espe
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    domains:
+      - doka-baloncesto.ec
+    disk:
+      name: doka-auth-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_BASE_URL
+        value: https://doka-baloncesto.ec
+      - key: ADMIN_EMAIL
+        value: dmvega7@espe.edu.ec
+      - key: DB_PATH
+        value: /var/data/auth.sqlite
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false

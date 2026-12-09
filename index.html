@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d2d">
+  <title>DoKa_BaloncestoESPE | Baloncesto</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="DoKa_BaloncestoESPE, inicio">
+      <span class="logo-mark" aria-hidden="true">DK</span>
+      <span><strong>DoKa_BaloncestoESPE</strong><small>Herramientas para el juego</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="pizarra.html">Pizarra táctica</a>
+      <a href="planilla.html">Planilla oficial</a>
+      <a href="mvp.html">Mejor jugador (MVP)</a>
+    </nav>
+    <a class="header-login" href="#acceso">Iniciar sesión <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span>Página 01 · Carátula / Inicio</p>
+        <h1>Prepara el partido.<br><em>Domina la cancha.</em></h1>
+        <p class="hero-description">Organiza cada encuentro y diseña tus jugadas con herramientas digitales hechas para equipos de baloncesto.</p>
+        <div class="hero-actions">
+          <a class="cta cta-green" href="pizarra.html">Abrir pizarra táctica <span aria-hidden="true">→</span></a>
+          <a class="cta cta-outline" href="planilla.html">Abrir planilla <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="quick-facts" aria-label="Funciones de la plataforma">
+          <div><strong>02</strong><span>Pizarra táctica</span></div>
+          <div><strong>03</strong><span>Planilla oficial</span></div>
+          <div><strong>04</strong><span>Ranking de anotadores</span></div>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustración de una cancha de baloncesto">
+        <div class="court-art"><span class="center-circle"></span><span class="key key-left"></span><span class="key key-right"></span><span class="court-line"></span></div>
+        <div class="ball-art" aria-hidden="true"><span></span></div>
+        <div class="art-caption"><span class="live-dot"></span> TU PRÓXIMA JUGADA EMPIEZA AQUÍ</div>
+        <div class="shot-clock" aria-hidden="true">24″</div>
+      </div>
+    </section>
+
+    <section class="tools-section" id="herramientas">
+      <div class="section-intro">
+        <div><p class="eyebrow">Tu mesa de control</p><h2>¿Qué necesitas hoy?</h2></div>
+        <p>Elige una página para organizar, jugar y revisar el partido. Tus datos se guardan en este dispositivo.</p>
+      </div>
+      <div class="tool-cards">
+        <a class="tool-card tactics-card" href="pizarra.html">
+          <span class="tool-icon" aria-hidden="true">⌁</span>
+          <span class="tool-index">PÁGINA 02</span>
+          <strong>Pizarra táctica</strong>
+          <span class="tool-description">Mueve jugadores sobre la cancha y dibuja recorridos para tu próxima jugada.</span>
+          <span class="tool-link">Diseñar una jugada <b aria-hidden="true">→</b></span>
+          <span class="card-number" aria-hidden="true">02</span>
+        </a>
+        <a class="tool-card score-card" href="planilla.html">
+          <span class="tool-icon" aria-hidden="true">▤</span>
+          <span class="tool-index">PÁGINA 03</span>
+          <strong>Planilla oficial de juego</strong>
+          <span class="tool-description">Registra equipos, jugadores, faltas y marcador progresivo del partido.</span>
+          <span class="tool-link">Abrir planilla <b aria-hidden="true">→</b></span>
+          <span class="card-number" aria-hidden="true">03</span>
+        </a>
+        <a class="tool-card mvp-card" href="mvp.html">
+          <span class="tool-icon" aria-hidden="true">★</span>
+          <span class="tool-index">PÁGINA 04</span>
+          <strong>Mejor jugador (MVP)</strong>
+          <span class="tool-description">Consulta el ranking de puntos por dorsal de ambos equipos, incluidos los jugadores sin anotaciones.</span>
+          <span class="tool-link">Ver ranking de anotadores <b aria-hidden="true">→</b></span>
+          <span class="card-number" aria-hidden="true">04</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="access-section" id="acceso">
+      <div class="access-copy">
+        <p class="eyebrow">Acceso de usuario</p>
+        <h2>Entra a tu espacio<br>de juego.</h2>
+        <p>Regístrate o inicia sesión para continuar con tus herramientas.</p>
+        <div class="privacy-note"><span aria-hidden="true">i</span><p>Las contraseñas se almacenan protegidas con hash. Nunca se envían en los correos; los enlaces de recuperación vencen en 30 minutos.</p></div>
+      </div>
+      <div class="login-card">
+        <div class="login-heading"><span class="login-avatar" aria-hidden="true">DK</span><div><h3>Acceso de usuario</h3><p>Usa tu correo electrónico</p></div></div>
+        <form class="auth-form" id="login-form">
+          <label for="login-email">Correo electrónico</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="tu@equipo.com" required>
+          <label for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required>
+          <button class="login-submit" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+        </form>
+        <form class="auth-form" id="register-form" hidden>
+          <label for="register-name">Nombre</label>
+          <input id="register-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+          <label for="register-email">Correo electrónico</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required>
+          <label for="register-password">Contraseña</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <button class="login-submit" type="submit">Crear cuenta <span aria-hidden="true">→</span></button>
+        </form>
+        <form class="auth-form" id="forgot-form" hidden>
+          <p>Te enviaremos un enlace de recuperación válido durante 30 minutos.</p>
+          <label for="forgot-email">Correo electrónico</label>
+          <input id="forgot-email" name="email" type="email" autocomplete="email" required>
+          <button class="login-submit" type="submit">Enviar enlace de recuperación <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="auth-links">
+          <button id="show-register" type="button">Crear una cuenta</button>
+          <button id="show-forgot" type="button">Olvidé mi contraseña</button>
+          <button id="show-login" type="button" hidden>Volver a iniciar sesión</button>
+        </div>
+        <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
+        <button class="logout-button" id="logout" type="button" hidden>Cerrar sesión</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-brand" href="index.html"><span class="logo-mark" aria-hidden="true">DK</span><span><strong>DoKa_BaloncestoESPE</strong><small>Baloncesto digital</small></span></a>
+    <span>Herramientas digitales para el baloncesto.</span>
+    <span>© 2026 DoKa_BaloncestoESPE</span>
+  </footer>
+  <script src="portal.js"></script>
+</body>
+</html>
